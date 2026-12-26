@@ -1,0 +1,351 @@
+landing.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="MAKER is your all-in-one workspace to plan, manage and grow your business.">
+  <title>MAKER — Build. Manage. Grow.</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --panel: #11151e;
+      --text: #f4f6fb;
+      --muted: #929bad;
+      --line: rgba(255,255,255,.09);
+      --accent: #9a8cff;
+      --accent2: #65d8bd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9,11,16,.88);
+      backdrop-filter: blur(18px);
+    }
+    nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 23px; font-weight: 850; letter-spacing: 3px; }
+    .logo span { color: var(--accent); }
+    .navlinks { display: flex; gap: 30px; align-items: center; color: var(--muted); font-size: 14px; }
+    .navlinks a:hover { color: white; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 19px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #090b10;
+      font-weight: 750;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: .9; }
+    .btn.secondary {
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+    }
+    .hero { padding: 112px 0 90px; text-align: center; }
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 12px;
+      border: 1px solid rgba(154,140,255,.3);
+      background: rgba(154,140,255,.08);
+      color: #c4bbff;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+    h1 {
+      font-size: clamp(43px, 8vw, 82px);
+      line-height: 1.04;
+      letter-spacing: -4px;
+      max-width: 850px;
+      margin: auto;
+    }
+    h1 span {
+      background: linear-gradient(100deg, #a99cff, #65d8bd);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 610px;
+      margin: 25px auto 30px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .preview {
+      margin: 65px auto 0;
+      max-width: 900px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 17px;
+      padding: 12px;
+      background: linear-gradient(145deg, #171b27, #0d1017);
+      box-shadow: 0 30px 100px rgba(0,0,0,.4);
+    }
+    .preview-inner {
+      min-height: 280px;
+      border-radius: 10px;
+      background: #0b0e15;
+      padding: 25px;
+      text-align: left;
+    }
+    .mock-top { display: flex; justify-content: space-between; color: #aab2c2; font-size: 12px; }
+    .mock-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; margin-top: 25px; }
+    .mock-card {
+      background: #141925;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .mock-card small { color: var(--muted); }
+    .mock-card strong { display: block; font-size: 25px; margin-top: 8px; }
+    .mock-chart {
+      height: 75px;
+      margin-top: 15px;
+      display: flex;
+      align-items: end;
+      gap: 8px;
+    }
+    .mock-chart i {
+      display: block;
+      flex: 1;
+      background: linear-gradient(#a99cff, #5c527f);
+      border-radius: 4px 4px 0 0;
+    }
+    section { padding: 85px 0; }
+    .section-heading { text-align: center; max-width: 650px; margin: 0 auto 45px; }
+    .section-heading h2 { font-size: clamp(30px,5vw,45px); letter-spacing: -1.5px; }
+    .section-heading p { color: var(--muted); margin-top: 12px; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .feature {
+      padding: 25px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .feature-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      display: grid; place-items: center;
+      background: rgba(154,140,255,.13);
+      color: #c1b8ff; font-size: 20px; margin-bottom: 20px;
+    }
+    .feature h3 { font-size: 17px; margin-bottom: 8px; }
+    .feature p { color: var(--muted); font-size: 14px; }
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 18px;
+      max-width: 760px;
+      margin: auto;
+    }
+    .plan {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 30px;
+    }
+    .plan.highlight { border-color: rgba(154,140,255,.55); }
+    .plan h3 { font-size: 20px; }
+    .price { font-size: 38px; font-weight: 800; margin: 15px 0 5px; }
+    .plan p { color: var(--muted); font-size: 14px; }
+    .plan ul { list-style: none; margin: 25px 0; color: #c8cfdb; font-size: 14px; }
+    .plan li { margin: 10px 0; }
+    .plan li::before { content: "✓"; color: var(--accent2); margin-right: 10px; }
+    .plan .btn { width: 100%; }
+    .cta {
+      text-align: center;
+      padding: 55px 25px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: radial-gradient(ellipse at top, rgba(154,140,255,.15), transparent 65%), var(--panel);
+    }
+    .cta h2 { font-size: clamp(30px,5vw,45px); letter-spacing: -1px; }
+    .cta p { color: var(--muted); margin: 12px 0 25px; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media(max-width: 700px) {
+      .navlinks { gap: 13px; font-size: 12px; }
+      .navlinks .hide-mobile { display: none; }
+      .hero { padding: 80px 0 55px; }
+      h1 { letter-spacing: -2px; }
+      .features { grid-template-columns: 1fr; }
+      .pricing { grid-template-columns: 1fr; }
+      .mock-grid { grid-template-columns: 1fr; }
+      .preview-inner { min-height: 0; }
+      .mock-card:nth-child(n+2) { display: none; }
+      section { padding: 65px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#">MAKER<span>.</span></a>
+      <div class="navlinks">
+        <a class="hide-mobile" href="#features">Features</a>
+        <a class="hide-mobile" href="#pricing">Pricing</a>
+        <a class="btn" href="index.html">Open MAKER ↗️</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="eyebrow">THE BUSINESS WORKSPACE</div>
+      <h1>Build your business.<br><span>Own your growth.</span></h1>
+      <p>One workspace to organise your products, manage orders, track expenses and understand your business — without the complexity.</p>
+      <div class="actions">
+        <a class="btn" href="index.html">Explore MAKER →</a>
+        <a class="btn secondary" href="#features">Discover features</a>
+      </div>
+
+      <div class="preview">
+        <div class="preview-inner">
+          <div class="mock-top">
+            <strong>MAKER / OVERVIEW</strong>
+            <span>BUSINESS DASHBOARD</span>
+          </div>
+          <div class="mock-grid">
+            <div class="mock-card">
+              <small>Total revenue</small>
+              <strong>€2,450</strong>
+              <small>Example data</small>
+            </div>
+            <div class="mock-card">
+              <small>Orders</small>
+              <strong>128</strong>
+              <small>Example data</small>
+            </div>
+            <div class="mock-card">
+              <small>Products</small>
+              <strong>36</strong>
+              <small>Example data</small>
+            </div>
+          </div>
+          <div class="mock-chart">
+            <i style="height:35%"></i><i style="height:55%"></i>
+            <i style="height:45%"></i><i style="height:75%"></i>
+            <i style="height:60%"></i><i style="height:90%"></i>
+            <i style="height:70%"></i><i style="height:100%"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Everything in one place.</h2>
+          <p>Spend less time switching between tools and more time understanding how your business works.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">▦</div>
+            <h3>Product management</h3>
+            <p>Organise your products, prices, costs and stock in one simple workspace.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">↗️</div>
+            <h3>Orders and sales</h3>
+            <p>Record orders and keep track of your business activity.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">◈</div>
+            <h3>Inventory tracking</h3>
+            <p>Monitor stock levels and understand when products need attention.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">⌁</div>
+            <h3>Pricing studio</h3>
+            <p>Explore costs, prices, margins and break-even calculations.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">▤</div>
+            <h3>Business analytics</h3>
+            <p>Turn the information you enter into a clearer view of your business.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">✧</div>
+            <h3>Smart tools</h3>
+            <p>Use practical planning tools to explore ideas and make better-informed decisions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Simple plans. Clear direction.</h2>
+          <p>Start with the essentials. More capabilities are planned for the future.</p>
+        </div>
+        <div class="pricing">
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">€0</div>
+            <p>For getting started.</p>
+            <ul>
+              <li>Product management</li>
+              <li>Order tracking</li>
+              <li>Expense tracking</li>
+              <li>Pricing tools</li>
+              <li>Basic analytics</li>
+            </ul>
+            <a class="btn secondary" href="index.html">Use MAKER</a>
+          </div>
+          <div class="plan highlight">
+            <h3>Premium</h3>
+            <div class="price">Coming soon</div>
+            <p>For businesses that need more.</p>
+            <ul>
+              <li>Planned advanced tools</li>
+              <li>Planned cloud features</li>
+              <li>Planned collaboration</li>
+              <li>Future intelligent features</li>
+              <li>More ways to understand growth</li>
+            </ul>
+            <a class="btn secondary" href="mailto:hello@maker.app">Stay informed</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2>Your next move starts here.</h2>
+          <p>Bring your business essentials together with MAKER.</p>
+          <a class="btn" href="index.html">Open the workspace →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="logo">MAKER<span>.</span></span>
+      <span>Build. Manage. Grow.</span>
+      <span>© 2026 MAKER. All rights reserved.</span>
+    </div>
+  </footer>
+</body>
+</html>
