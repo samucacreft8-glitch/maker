@@ -3,243 +3,271 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101114">
-<title>MAKER — Smart Pricing Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAKER — Business Platform</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101114;color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:25px 20px;border-bottom:1px solid #292a30;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:850;letter-spacing:3px}
-.tag{color:#999;font-size:11px;letter-spacing:1px;margin-top:5px}
-select,input{font:inherit}
-select{background:#202127;color:white;border:1px solid #393a43;border-radius:9px;padding:9px}
-main{max-width:760px;margin:45px auto;padding:0 18px}
-.eyebrow{color:#b4a0ff;font-size:11px;letter-spacing:2px;font-weight:bold}
-h1{font-size:clamp(32px,7vw,48px);line-height:1.08;margin:13px 0}
-.subtitle{color:#a5a5ad;line-height:1.6;margin-bottom:30px}
-.panel{background:#191a20;border:1px solid #303139;border-radius:17px;padding:22px;margin-bottom:18px}
-h2{font-size:17px;margin:0 0 20px}
-.field{margin-bottom:17px}
-label{display:block;color:#c5c5cc;font-size:13px;margin-bottom:8px}
-input{width:100%;padding:13px;background:#101116;border:1px solid #383941;border-radius:9px;color:white;outline:none}
-input:focus,select:focus{border-color:#ad96ff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-button{border:0;cursor:pointer}
-.reset{background:transparent;color:#aaa;font-size:12px}
-.results{background:#211d32;border:1px solid #594d7b;border-radius:17px;padding:23px;margin-top:18px}
-.result-label{font-size:12px;color:#c3b9df}
-.price{font-size:clamp(37px,9vw,54px);font-weight:800;margin:8px 0 20px;letter-spacing:-2px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#ffffff0b;border-radius:11px;padding:14px}
-.stat small{display:block;color:#b5adc9;margin-bottom:8px}
-.stat strong{font-size:19px}
-.note{color:#999;font-size:12px;line-height:1.6;margin-top:15px}
-footer{text-align:center;color:#777;padding:35px 15px;font-size:12px}
-@media(max-width:440px){main{margin:30px auto}.panel{padding:17px}.grid{gap:10px}}
+body{margin:0;background:#0b0d12;color:#f5f6fa;font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+aside{width:230px;background:#11141c;border-right:1px solid #252a35;padding:25px 15px;flex-shrink:0}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;padding:8px 10px}
+.logo span{color:#a78bfa}
+.tag{color:#858b9b;font-size:10px;letter-spacing:2px;margin:5px 10px 35px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#a6aabb;padding:13px;border-radius:9px;margin:5px 0}
+nav button.active,nav button:hover{background:#242036;color:white}
+main{flex:1;padding:30px;max-width:1250px;margin:auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:35px}
+h1{font-size:29px;margin:0 0 8px}
+.muted{color:#9298a8;font-size:13px}
+select,input,textarea{background:#171b25;border:1px solid #303747;color:white;padding:12px;border-radius:8px;width:100%;outline:none}
+button.primary{background:#9272ee;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold}
+button.secondary{background:#242936;color:white;border:1px solid #343b4b;padding:10px 14px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:25px}
+.card{background:#141822;border:1px solid #292f3c;border-radius:13px;padding:20px;margin-bottom:18px}
+.stat{font-size:25px;font-weight:bold;margin:13px 0 5px}
+.statlabel{font-size:12px;color:#9298a8}
+.section{display:none}
+.section.active{display:block}
+h2{font-size:18px;margin:0 0 18px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;color:#aeb3c1;font-size:12px;margin-bottom:7px}
+.field{margin-bottom:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:13px 8px;border-bottom:1px solid #292f3c}
+th{color:#9298a8}
+.empty{padding:25px;text-align:center;color:#9298a8}
+.result{font-size:30px;font-weight:bold;color:#b8a1ff;margin:15px 0}
+.bar{height:9px;background:#282d39;border-radius:9px;overflow:hidden;margin:12px 0}
+.bar div{height:100%;background:#a78bfa}
+small{color:#9298a8}
+.output{white-space:pre-wrap;line-height:1.6;color:#ddd}
+footer{text-align:center;color:#656c7c;font-size:11px;padding:30px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}aside{width:175px}}
+@media(max-width:600px){.app{display:block}aside{width:100%;padding:12px}nav{display:flex;overflow-x:auto;gap:5px}nav button{white-space:nowrap;width:auto;margin:0;padding:10px}.tag{margin:3px 10px 10px}main{padding:19px}.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
- <div>
-  <div class="logo">MAKER<span style="color:#b4a0ff">.</span></div>
-  <div class="tag">SMART TOOLS FOR CREATORS</div>
- </div>
- <div style="display:flex;gap:7px">
-  <select id="lang" onchange="translatePage()">
-   <option value="en">EN</option>
-   <option value="pt">PT</option>
-  </select>
-  <select id="currency" onchange="calculate()">
-   <option value="EUR">€ EUR</option>
-   <option value="USD">$ USD</option>
-   <option value="GBP">£ GBP</option>
-  </select>
- </div>
-</header>
-
+<div class="app">
+<aside>
+ <div class="logo">MAKER<span>.</span></div>
+ <div class="tag">BUSINESS MANAGEMENT</div>
+ <nav>
+  <button class="active" data-page="dashboard">⌂ Dashboard</button>
+  <button data-page="products">▦ Products</button>
+  <button data-page="calculator">◎ Price calculator</button>
+  <button data-page="finance">↗ Finance</button>
+  <button data-page="tools">✧ Smart tools</button>
+  <button data-page="settings">⚙ Settings</button>
+ </nav>
+</aside>
 <main>
- <div class="eyebrow" id="eyebrow">FREE BUSINESS TOOL</div>
- <h1 id="heading">Price your products<br>with confidence.</h1>
- <p class="subtitle" id="subtitle">Calculate your costs, understand your profit and find a selling price for your products.</p>
-
- <section class="panel">
-  <h2 id="costHeading">01 — Your product costs</h2>
-  <div class="grid">
-   <div class="field">
-    <label id="materialLabel">Materials</label>
-    <input id="materials" type="number" min="0" step="0.01" value="10" oninput="calculate()">
-   </div>
-   <div class="field">
-    <label id="packLabel">Packaging</label>
-    <input id="packaging" type="number" min="0" step="0.01" value="2" oninput="calculate()">
-   </div>
-   <div class="field">
-    <label id="hoursLabel">Labour hours</label>
-    <input id="hours" type="number" min="0" step="0.1" value="1" oninput="calculate()">
-   </div>
-   <div class="field">
-    <label id="rateLabel">Hourly rate</label>
-    <input id="rate" type="number" min="0" step="0.01" value="12" oninput="calculate()">
-   </div>
-   <div class="field">
-    <label id="otherLabel">Other costs</label>
-    <input id="other" type="number" min="0" step="0.01" value="1" oninput="calculate()">
-   </div>
-   <div class="field">
-    <label id="feeLabel">Selling fees (%)</label>
-    <input id="fees" type="number" min="0" max="99" step="0.1" value="0" oninput="calculate()">
-   </div>
-  </div>
- </section>
-
- <section class="panel">
-  <h2 id="priceHeading">02 — Your pricing strategy</h2>
-  <div class="field">
-   <label id="marginLabel">Target profit margin (%)</label>
-   <input id="margin" type="number" min="0" max="99" step="1" value="30" oninput="calculate()">
-  </div>
-  <p class="note" id="marginNote">Your profit margin is the percentage of the selling price you want to keep after costs and selling fees.</p>
- </section>
-
- <div class="results">
-  <div class="result-label" id="recommendedLabel">YOUR RECOMMENDED SELLING PRICE</div>
-  <div class="price" id="price">€35.71</div>
-  <div class="stats">
-   <div class="stat">
-    <small id="totalLabel">Total product cost</small>
-    <strong id="total">€25.00</strong>
-   </div>
-   <div class="stat">
-    <small id="profitLabel">Estimated profit</small>
-    <strong id="profit">€10.71</strong>
-   </div>
-   <div class="stat">
-    <small id="feeResultLabel">Selling fees</small>
-    <strong id="feeResult">€0.00</strong>
-   </div>
-   <div class="stat">
-    <small id="breakLabel">Break-even price</small>
-    <strong id="breakEven">€25.00</strong>
-   </div>
-  </div>
-  <p class="note" id="resultNote">Estimates only. Taxes, shipping and other expenses not entered above are not included.</p>
+<div class="top">
+ <div>
+  <h1 id="pageTitle">Dashboard</h1>
+  <div class="muted" id="subtitle">Your business at a glance.</div>
  </div>
+ <select id="language" style="width:145px">
+  <option value="en">English</option>
+  <option value="pt">Português</option>
+  <option value="es">Español</option>
+ </select>
+</div>
 
- <div style="display:flex;justify-content:flex-end;margin-top:15px">
-  <button class="reset" onclick="resetForm()" id="reset">↺ Reset calculator</button>
+<section id="dashboard" class="section active">
+ <div class="grid">
+  <div class="card"><div class="statlabel">Products</div><div class="stat" id="totalProducts">0</div><small>In your catalogue</small></div>
+  <div class="card"><div class="statlabel">Potential revenue</div><div class="stat" id="revenue">€0.00</div><small>Based on saved products</small></div>
+  <div class="card"><div class="statlabel">Potential profit</div><div class="stat" id="profit">€0.00</div><small>Estimated total</small></div>
+  <div class="card"><div class="statlabel">Average margin</div><div class="stat" id="margin">0%</div><small>Across your products</small></div>
  </div>
+ <div class="card">
+  <h2>Welcome to MAKER</h2>
+  <p class="muted">Your workspace for smarter pricing and business planning.</p>
+  <div class="actions">
+   <button class="primary" onclick="showPage('products')">Add a product</button>
+   <button class="secondary" onclick="showPage('calculator')">Calculate a price</button>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Recent products</h2>
+  <div id="recentProducts" class="empty">No products yet. Add your first product to get started.</div>
+ </div>
+</section>
+
+<section id="products" class="section">
+ <div class="card">
+  <h2>Add a product</h2>
+  <div class="formgrid">
+   <div class="field"><label>Product name</label><input id="pname" placeholder="e.g. Handmade candle"></div>
+   <div class="field"><label>Category</label><input id="pcategory" placeholder="e.g. Home"></div>
+   <div class="field"><label>Cost (€)</label><input id="pcost" type="number" min="0" step=".01" placeholder="5"></div>
+   <div class="field"><label>Selling price (€)</label><input id="pprice" type="number" min="0" step=".01" placeholder="15"></div>
+  </div>
+  <button class="primary" onclick="addProduct()">Save product</button>
+ </div>
+ <div class="card">
+  <h2>Your catalogue</h2>
+  <div id="productList" class="empty">Your products will appear here.</div>
+ </div>
+</section>
+
+<section id="calculator" class="section">
+ <div class="card">
+  <h2>Smart price calculator</h2>
+  <p class="muted">Calculate a suggested selling price and estimated profit.</p>
+  <div class="formgrid">
+   <div class="field"><label>Total product cost (€)</label><input id="cost" type="number" min="0" step=".01" value="10"></div>
+   <div class="field"><label>Desired profit margin (%)</label><input id="desired" type="number" min="0" max="99" value="40"></div>
+  </div>
+  <button class="primary" onclick="calculate()">Calculate price</button>
+  <div id="calcResult" class="result">€16.67</div>
+  <div id="calcDetails" class="muted">Suggested selling price</div>
+ </div>
+</section>
+
+<section id="finance" class="section">
+ <div class="grid">
+  <div class="card"><div class="statlabel">Total costs</div><div class="stat" id="fCost">€0.00</div></div>
+  <div class="card"><div class="statlabel">Potential sales</div><div class="stat" id="fSales">€0.00</div></div>
+  <div class="card"><div class="statlabel">Potential profit</div><div class="stat" id="fProfit">€0.00</div></div>
+  <div class="card"><div class="statlabel">Products</div><div class="stat" id="fCount">0</div></div>
+ </div>
+ <div class="card">
+  <h2>Product profitability</h2>
+  <div id="financeList" class="empty">Add products to see your estimates.</div>
+  <p class="muted">These are estimates based on saved product costs and prices, not actual sales or accounting records.</p>
+ </div>
+</section>
+
+<section id="tools" class="section">
+ <div class="card">
+  <h2>Business name generator</h2>
+  <div class="field"><label>Describe your business</label><input id="businessType" placeholder="e.g. handmade skincare"></div>
+  <button class="primary" onclick="generateNames()">Generate ideas</button>
+  <div id="nameOutput" class="output" style="margin-top:18px"></div>
+ </div>
+ <div class="card">
+  <h2>Product description helper</h2>
+  <div class="field"><label>Product name</label><input id="descName" placeholder="e.g. Handmade candle"></div>
+  <div class="field"><label>Product features</label><textarea id="descFeatures" rows="3" placeholder="Describe materials, uses and special features"></textarea></div>
+  <button class="primary" onclick="generateDescription()">Create description</button>
+  <div id="descOutput" class="output" style="margin-top:18px"></div>
+ </div>
+</section>
+
+<section id="settings" class="section">
+ <div class="card">
+  <h2>Settings</h2>
+  <div class="field"><label>Currency</label>
+   <select id="currency" onchange="refresh()">
+    <option value="EUR">Euro (€)</option><option value="USD">US Dollar ($)</option><option value="GBP">British Pound (£)</option><option value="BRL">Brazilian Real (R$)</option>
+   </select>
+  </div>
+  <p class="muted">Your information is stored locally in this browser. Clearing browser data may erase it. There is no online account or cloud backup yet.</p>
+  <button class="secondary" onclick="exportData()">Export product data</button>
+  <button class="secondary" onclick="clearData()">Delete all product data</button>
+ </div>
+</section>
+<footer>MAKER · SMART TOOLS FOR INDEPENDENT BUSINESSES</footer>
 </main>
-
-<footer>MAKER © 2026 — SMART TOOLS FOR CREATORS</footer>
+</div>
 
 <script>
-const translations={
-en:{
-eyebrow:"FREE BUSINESS TOOL",
-heading:"Price your products<br>with confidence.",
-subtitle:"Calculate your costs, understand your profit and find a selling price for your products.",
-costHeading:"01 — Your product costs",
-materialLabel:"Materials",packLabel:"Packaging",
-hoursLabel:"Labour hours",rateLabel:"Hourly rate",
-otherLabel:"Other costs",feeLabel:"Selling fees (%)",
-priceHeading:"02 — Your pricing strategy",
-marginLabel:"Target profit margin (%)",
-marginNote:"Your profit margin is the percentage of the selling price you want to keep after costs and selling fees.",
-recommendedLabel:"YOUR RECOMMENDED SELLING PRICE",
-totalLabel:"Total product cost",profitLabel:"Estimated profit",
-feeResultLabel:"Selling fees",breakLabel:"Break-even price",
-resultNote:"Estimates only. Taxes, shipping and other expenses not entered above are not included.",
-reset:"↺ Reset calculator"
-},
-pt:{
-eyebrow:"FERRAMENTA GRATUITA",
-heading:"Define o preço dos teus produtos<br>com confiança.",
-subtitle:"Calcula os teus custos, entende o teu lucro e encontra um preço de venda para os teus produtos.",
-costHeading:"01 — Custos do produto",
-materialLabel:"Materiais",packLabel:"Embalagem",
-hoursLabel:"Horas de trabalho",rateLabel:"Valor por hora",
-otherLabel:"Outros custos",feeLabel:"Taxas de venda (%)",
-priceHeading:"02 — Estratégia de preços",
-marginLabel:"Margem de lucro desejada (%)",
-marginNote:"A margem de lucro é a percentagem do preço de venda que pretendes manter depois dos custos e taxas.",
-recommendedLabel:"PREÇO DE VENDA RECOMENDADO",
-totalLabel:"Custo total do produto",profitLabel:"Lucro estimado",
-feeResultLabel:"Taxas de venda",breakLabel:"Preço de equilíbrio",
-resultNote:"Apenas estimativas. Impostos, envios e outros custos não introduzidos acima não estão incluídos.",
-reset:"↺ Reiniciar calculadora"
+let products=[];
+try{products=JSON.parse(localStorage.getItem('makerProducts')||'[]')}catch(e){products=[]}
+let currency='EUR';
+const symbols={EUR:'€',USD:'$',GBP:'£',BRL:'R$'};
+function money(n){return (symbols[currency]||'€')+Number(n||0).toFixed(2)}
+function save(){localStorage.setItem('makerProducts',JSON.stringify(products))}
+function showPage(id){
+ document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+ const titles={dashboard:'Dashboard',products:'Products',calculator:'Price calculator',finance:'Finance',tools:'Smart tools',settings:'Settings'};
+ document.getElementById('pageTitle').textContent=titles[id];
 }
-};
-
-function money(value){
-const currency=document.getElementById("currency").value;
-return new Intl.NumberFormat(
-document.getElementById("lang").value==="pt"?"pt-PT":"en-IE",
-{style:"currency",currency:currency}
-).format(value);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function addProduct(){
+ const name=document.getElementById('pname').value.trim();
+ const category=document.getElementById('pcategory').value.trim();
+ const cost=Number(document.getElementById('pcost').value);
+ const price=Number(document.getElementById('pprice').value);
+ if(!name||document.getElementById('pcost').value===''||document.getElementById('pprice').value===''||cost<0||price<0||!Number.isFinite(cost)||!Number.isFinite(price)){alert('Enter a name and valid costs and prices.');return}
+ products.push({id:Date.now(),name,category,cost,price});
+ save();refresh();
+ ['pname','pcategory','pcost','pprice'].forEach(id=>document.getElementById(id).value='');
 }
-
-function getNumber(id){
-const value=Number(document.getElementById(id).value);
-return Number.isFinite(value)&&value>=0?value:0;
+function removeProduct(id){
+ products=products.filter(p=>p.id!==id);save();refresh();
 }
-
 function calculate(){
-const materials=getNumber("materials");
-const packaging=getNumber("packaging");
-const hours=getNumber("hours");
-const rate=getNumber("rate");
-const other=getNumber("other");
-const fees=getNumber("fees")/100;
-const margin=getNumber("margin")/100;
-
-const total=materials+packaging+(hours*rate)+other;
-const denominator=1-margin-fees;
-
-let price=0;
-let profit=0;
-let feeAmount=0;
-
-if(denominator>0 && fees<1){
-price=total/denominator;
-feeAmount=price*fees;
-profit=price-total-feeAmount;
+ const c=Number(document.getElementById('cost').value);
+ const m=Number(document.getElementById('desired').value);
+ if(c<0||!Number.isFinite(c)||m<0||m>=100||!Number.isFinite(m)){alert('Enter a valid cost and a margin from 0 to 99.');return}
+ const price=c/(1-m/100);
+ document.getElementById('calcResult').textContent=money(price);
+ document.getElementById('calcDetails').textContent='Estimated profit: '+money(price-c)+' · Margin: '+m+'%';
 }
-
-document.getElementById("price").textContent=money(price);
-document.getElementById("total").textContent=money(total);
-document.getElementById("profit").textContent=money(profit);
-document.getElementById("feeResult").textContent=money(feeAmount);
-document.getElementById("breakEven").textContent=
-fees<1?money(total/(1-fees)):"—";
-
-const valid=denominator>0&&fees<1;
-document.getElementById("price").style.opacity=valid?"1":".45";
-document.getElementById("profit").style.opacity=valid?"1":".45";
-document.getElementById("price").title=valid?"":"Reduce your margin or fees to calculate a price.";
+function refresh(){
+ currency=document.getElementById('currency')?.value||'EUR';
+ const count=products.length;
+ const costs=products.reduce((a,p)=>a+p.cost,0);
+ const sales=products.reduce((a,p)=>a+p.price,0);
+ const profits=sales-costs;
+ const margins=products.filter(p=>p.price>0).map(p=>(p.price-p.cost)/p.price*100);
+ const avg=margins.length?margins.reduce((a,b)=>a+b,0)/margins.length:0;
+ document.getElementById('totalProducts').textContent=count;
+ document.getElementById('revenue').textContent=money(sales);
+ document.getElementById('profit').textContent=money(profits);
+ document.getElementById('margin').textContent=avg.toFixed(1)+'%';
+ document.getElementById('fCost').textContent=money(costs);
+ document.getElementById('fSales').textContent=money(sales);
+ document.getElementById('fProfit').textContent=money(profits);
+ document.getElementById('fCount').textContent=count;
+ const rows=products.map(p=>`<tr><td>${escapeHTML(p.name)}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${money(p.price-p.cost)}</td><td><button class="secondary" onclick="removeProduct(${p.id})">Delete</button></td></tr>`).join('');
+ const table=rows?`<table><tr><th>Product</th><th>Cost</th><th>Price</th><th>Profit</th><th></th></tr>${rows}</table>`:'<div class="empty">No products yet.</div>';
+ document.getElementById('productList').innerHTML=table;
+ document.getElementById('recentProducts').innerHTML=rows?`<table><tr><th>Product</th><th>Price</th><th>Profit</th></tr>${products.slice(-5).reverse().map(p=>`<tr><td>${escapeHTML(p.name)}</td><td>${money(p.price)}</td><td>${money(p.price-p.cost)}</td></tr>`).join('')}</table>`:'No products yet. Add your first product to get started.';
+ document.getElementById('financeList').innerHTML=products.length?products.map(p=>`<div><b>${escapeHTML(p.name)}</b><div class="bar"><div style="width:${Math.max(0,Math.min(100,p.price>0?(p.price-p.cost)/p.price*100:0))}%"></div></div><small>Estimated profit: ${money(p.price-p.cost)}</small></div>`).join(''):'Add products to see your estimates.';
 }
-
-function translatePage(){
-const language=document.getElementById("lang").value;
-document.documentElement.lang=language;
-Object.entries(translations[language]).forEach(([id,value])=>{
-document.getElementById(id).innerHTML=value;
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function generateNames(){
+ const type=document.getElementById('businessType').value.trim();
+ if(!type){alert('Describe your business first.');return}
+ const words=type.split(/\s+/).filter(Boolean).slice(0,3);
+ const base=words.map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('');
+ document.getElementById('nameOutput').textContent=[base+' Studio','Nova '+base,'The '+base+' Co.','Simply '+base,'Modern '+base].join('\n');
+}
+function generateDescription(){
+ const name=document.getElementById('descName').value.trim();
+ const features=document.getElementById('descFeatures').value.trim();
+ if(!name){alert('Enter a product name first.');return}
+ document.getElementById('descOutput').textContent=name+'\n\nDiscover '+name+', designed with your needs in mind. '+(features||'Made to bring value and convenience to your everyday life.')+'\n\nA thoughtful choice for anyone looking for quality and practicality.';
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(products,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='maker-products.json';a.click();URL.revokeObjectURL(url);
+}
+function clearData(){
+ if(confirm('Delete all saved products? This cannot be undone.')){
+ products=[];save();refresh();
+ }
+}
+const translations={
+ en:{subtitle:'Your business at a glance.'},
+ pt:{subtitle:'O teu negócio num relance.'},
+ es:{subtitle:'Tu negocio de un vistazo.'}
+};
+document.getElementById('language').addEventListener('change',e=>{
+ const t=translations[e.target.value];
+ document.getElementById('subtitle').textContent=t.subtitle;
 });
-calculate();
-}
-
-function resetForm(){
-document.getElementById("materials").value=0;
-document.getElementById("packaging").value=0;
-document.getElementById("hours").value=0;
-document.getElementById("rate").value=0;
-document.getElementById("other").value=0;
-document.getElementById("fees").value=0;
-document.getElementById("margin").value=30;
-calculate();
-}
-
-calculate();
+refresh();calculate();
 </script>
 </body>
 </html>
+
