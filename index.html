@@ -3,271 +3,394 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAKER — Business Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>MAKER — Business Studio</title>
 <style>
+:root{
+ --bg:#0d0e11;--panel:#15171c;--panel2:#1c1f26;--line:#292d36;
+ --text:#f4f5f7;--muted:#9299a6;--accent:#b9f36b;--red:#ff7777;
+ --radius:16px
+}
 *{box-sizing:border-box}
-body{margin:0;background:#0b0d12;color:#f5f6fa;font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-aside{width:230px;background:#11141c;border-right:1px solid #252a35;padding:25px 15px;flex-shrink:0}
-.logo{font-size:25px;font-weight:900;letter-spacing:3px;padding:8px 10px}
-.logo span{color:#a78bfa}
-.tag{color:#858b9b;font-size:10px;letter-spacing:2px;margin:5px 10px 35px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#a6aabb;padding:13px;border-radius:9px;margin:5px 0}
-nav button.active,nav button:hover{background:#242036;color:white}
-main{flex:1;padding:30px;max-width:1250px;margin:auto;width:100%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:35px}
-h1{font-size:29px;margin:0 0 8px}
-.muted{color:#9298a8;font-size:13px}
-select,input,textarea{background:#171b25;border:1px solid #303747;color:white;padding:12px;border-radius:8px;width:100%;outline:none}
-button.primary{background:#9272ee;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold}
-button.secondary{background:#242936;color:white;border:1px solid #343b4b;padding:10px 14px;border-radius:8px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:25px}
-.card{background:#141822;border:1px solid #292f3c;border-radius:13px;padding:20px;margin-bottom:18px}
-.stat{font-size:25px;font-weight:bold;margin:13px 0 5px}
-.statlabel{font-size:12px;color:#9298a8}
-.section{display:none}
-.section.active{display:block}
-h2{font-size:18px;margin:0 0 18px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field label{display:block;color:#aeb3c1;font-size:12px;margin-bottom:7px}
-.field{margin-bottom:13px}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+aside{background:#111216;border-right:1px solid var(--line);padding:25px 16px;position:sticky;top:0;height:100vh}
+.brand{font-size:25px;font-weight:900;letter-spacing:4px;padding:8px 12px}
+.brand span{color:var(--accent)}
+.tagline{color:var(--muted);font-size:11px;padding:0 12px 28px}
+.nav-label{color:#69717e;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:15px 12px 8px}
+nav button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:none;border:0;color:#aab0bb;padding:12px;border-radius:10px;margin:2px 0}
+nav button:hover,nav button.active{background:#242a20;color:var(--accent)}
+.side-bottom{position:absolute;bottom:22px;left:25px;color:var(--muted);font-size:11px}
+main{padding:32px;max-width:1500px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+h1{font-size:28px;margin:0 0 7px}
+h2{font-size:17px;margin:0 0 18px}
+h3{font-size:14px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px}
+button.primary{background:var(--accent);color:#111;border:0;padding:11px 16px;border-radius:10px;font-weight:800}
+button.secondary,.smallbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 13px;border-radius:9px}
+button.danger{background:#3a2024;color:#ffaaaa;border:1px solid #63363d;padding:8px 11px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}
+.metric{font-size:26px;font-weight:800;margin:10px 0 5px}
+.metric-label{color:var(--muted);font-size:12px}
+.good{color:var(--accent)}.bad{color:var(--red)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.section{display:none}.section.active{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:13px 8px;border-bottom:1px solid #292f3c}
-th{color:#9298a8}
-.empty{padding:25px;text-align:center;color:#9298a8}
-.result{font-size:30px;font-weight:bold;color:#b8a1ff;margin:15px 0}
-.bar{height:9px;background:#282d39;border-radius:9px;overflow:hidden;margin:12px 0}
-.bar div{height:100%;background:#a78bfa}
-small{color:#9298a8}
-.output{white-space:pre-wrap;line-height:1.6;color:#ddd}
-footer{text-align:center;color:#656c7c;font-size:11px;padding:30px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}aside{width:175px}}
-@media(max-width:600px){.app{display:block}aside{width:100%;padding:12px}nav{display:flex;overflow-x:auto;gap:5px}nav button{white-space:nowrap;width:auto;margin:0;padding:10px}.tag{margin:3px 10px 10px}main{padding:19px}.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td{color:#e5e7eb}
+.table-wrap{overflow-x:auto}
+input,select,textarea{width:100%;background:#101216;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);outline:none;margin:6px 0 13px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+label{font-size:12px;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.full{grid-column:1/-1}
+.bar{height:9px;background:#282c33;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:20px}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.muted{color:var(--muted)}
+.result{background:#20271a;border:1px solid #39482a;border-radius:12px;padding:16px;margin-top:12px}
+.result strong{color:var(--accent);font-size:23px}
+.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.notice{color:var(--muted);font-size:12px;line-height:1.6;margin-top:15px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#262b21;color:var(--accent);font-size:11px}
+canvas{width:100%;height:180px}
+.mobile-head{display:none}
+@media(max-width:850px){
+ .app{display:block}aside{height:auto;position:relative;padding:14px;border:0;border-bottom:1px solid var(--line)}
+ .brand{font-size:21px}.tagline,.nav-label,.side-bottom{display:none}
+ nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}
+ nav button{white-space:nowrap;width:auto;padding:10px;font-size:12px}
+ main{padding:20px 14px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two,.three,.toolgrid{grid-template-columns:1fr}
+ .top{align-items:flex-start}
+}
+@media(max-width:440px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.metric{font-size:22px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside>
- <div class="logo">MAKER<span>.</span></div>
- <div class="tag">BUSINESS MANAGEMENT</div>
- <nav>
-  <button class="active" data-page="dashboard">⌂ Dashboard</button>
+ <div class="brand">MAKER<span>.</span></div>
+ <div class="tagline">YOUR BUSINESS STUDIO</div>
+ <nav id="nav">
+  <div class="nav-label">WORKSPACE</div>
+  <button class="active" data-page="dashboard">◫ Dashboard</button>
   <button data-page="products">▦ Products</button>
-  <button data-page="calculator">◎ Price calculator</button>
-  <button data-page="finance">↗ Finance</button>
-  <button data-page="tools">✧ Smart tools</button>
+  <button data-page="orders">▤ Orders</button>
+  <button data-page="inventory">▣ Inventory</button>
+  <button data-page="expenses">↗ Expenses</button>
+  <div class="nav-label">INTELLIGENCE</div>
+  <button data-page="pricing">◎ Pricing Studio</button>
+  <button data-page="analytics">▥ Analytics</button>
+  <button data-page="tools">✳ Smart Tools</button>
+  <div class="nav-label">MANAGEMENT</div>
   <button data-page="settings">⚙ Settings</button>
  </nav>
+ <div class="side-bottom">MAKER STUDIO · VERSION 3.0</div>
 </aside>
 <main>
-<div class="top">
- <div>
-  <h1 id="pageTitle">Dashboard</h1>
-  <div class="muted" id="subtitle">Your business at a glance.</div>
- </div>
- <select id="language" style="width:145px">
-  <option value="en">English</option>
-  <option value="pt">Português</option>
-  <option value="es">Español</option>
- </select>
-</div>
+<header class="top">
+ <div><h1 id="pageTitle">Dashboard</h1><div class="sub" id="pageSub">Your business at a glance.</div></div>
+ <button class="primary" onclick="quickAdd()">+ Quick add</button>
+</header>
 
-<section id="dashboard" class="section active">
+<section class="section active" id="dashboard">
  <div class="grid">
-  <div class="card"><div class="statlabel">Products</div><div class="stat" id="totalProducts">0</div><small>In your catalogue</small></div>
-  <div class="card"><div class="statlabel">Potential revenue</div><div class="stat" id="revenue">€0.00</div><small>Based on saved products</small></div>
-  <div class="card"><div class="statlabel">Potential profit</div><div class="stat" id="profit">€0.00</div><small>Estimated total</small></div>
-  <div class="card"><div class="statlabel">Average margin</div><div class="stat" id="margin">0%</div><small>Across your products</small></div>
+  <div class="card"><div class="metric-label">Recorded revenue</div><div class="metric" id="dRevenue">€0.00</div><div class="sub">From saved orders</div></div>
+  <div class="card"><div class="metric-label">Estimated profit</div><div class="metric good" id="dProfit">€0.00</div><div class="sub">Orders minus recorded costs</div></div>
+  <div class="card"><div class="metric-label">Products</div><div class="metric" id="dProducts">0</div><div class="sub">In your catalogue</div></div>
+  <div class="card"><div class="metric-label">Orders</div><div class="metric" id="dOrders">0</div><div class="sub">Recorded orders</div></div>
  </div>
- <div class="card">
-  <h2>Welcome to MAKER</h2>
-  <p class="muted">Your workspace for smarter pricing and business planning.</p>
-  <div class="actions">
-   <button class="primary" onclick="showPage('products')">Add a product</button>
-   <button class="secondary" onclick="showPage('calculator')">Calculate a price</button>
-  </div>
+ <div class="two">
+  <div class="card"><div class="row"><h2>Recent orders</h2><button class="smallbtn" onclick="showPage('orders')">View all</button></div><div id="recentOrders"></div></div>
+  <div class="card"><h2>Business overview</h2><div id="overview"></div></div>
  </div>
- <div class="card">
-  <h2>Recent products</h2>
-  <div id="recentProducts" class="empty">No products yet. Add your first product to get started.</div>
- </div>
+ <p class="notice">Dashboard figures are calculated from information you enter. They are not verified bank balances, actual payment records or guaranteed earnings.</p>
 </section>
 
-<section id="products" class="section">
+<section class="section" id="products">
  <div class="card">
-  <h2>Add a product</h2>
+  <div class="row"><h2>Product catalogue</h2><button class="primary" onclick="productForm()">+ Add product</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Cost</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div>
+ </div>
+ <div class="card" id="productEditor" style="display:none;margin-top:15px">
+  <h2 id="productFormTitle">New product</h2>
   <div class="formgrid">
-   <div class="field"><label>Product name</label><input id="pname" placeholder="e.g. Handmade candle"></div>
-   <div class="field"><label>Category</label><input id="pcategory" placeholder="e.g. Home"></div>
-   <div class="field"><label>Cost (€)</label><input id="pcost" type="number" min="0" step=".01" placeholder="5"></div>
-   <div class="field"><label>Selling price (€)</label><input id="pprice" type="number" min="0" step=".01" placeholder="15"></div>
+   <div><label>Product name</label><input id="pName" placeholder="e.g. Handmade candle"></div>
+   <div><label>Category</label><input id="pCategory" placeholder="e.g. Home"></div>
+   <div><label>SKU / Reference</label><input id="pSku" placeholder="Optional"></div>
+   <div><label>Unit cost</label><input id="pCost" type="number" min="0" step=".01" placeholder="0"></div>
+   <div><label>Selling price</label><input id="pPrice" type="number" min="0" step=".01" placeholder="0"></div>
+   <div><label>Stock quantity</label><input id="pStock" type="number" min="0" step="1" value="0"></div>
+   <div class="full"><label>Description</label><textarea id="pDescription" rows="2"></textarea></div>
   </div>
-  <button class="primary" onclick="addProduct()">Save product</button>
- </div>
- <div class="card">
-  <h2>Your catalogue</h2>
-  <div id="productList" class="empty">Your products will appear here.</div>
+  <div class="actions"><button class="primary" onclick="saveProduct()">Save product</button><button class="secondary" onclick="closeProductForm()">Cancel</button></div>
  </div>
 </section>
 
-<section id="calculator" class="section">
+<section class="section" id="orders">
  <div class="card">
-  <h2>Smart price calculator</h2>
-  <p class="muted">Calculate a suggested selling price and estimated profit.</p>
+  <div class="row"><h2>Order management</h2><button class="primary" onclick="orderForm()">+ Record order</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Order</th><th>Product</th><th>Quantity</th><th>Revenue</th><th>Profit estimate</th><th></th></tr></thead><tbody id="orderRows"></tbody></table></div>
+ </div>
+ <div class="card" id="orderEditor" style="display:none;margin-top:15px">
+  <h2>Record an order</h2>
   <div class="formgrid">
-   <div class="field"><label>Total product cost (€)</label><input id="cost" type="number" min="0" step=".01" value="10"></div>
-   <div class="field"><label>Desired profit margin (%)</label><input id="desired" type="number" min="0" max="99" value="40"></div>
+   <div><label>Product</label><select id="oProduct"></select></div>
+   <div><label>Quantity</label><input id="oQty" type="number" min="1" value="1"></div>
+   <div><label>Selling price per unit</label><input id="oPrice" type="number" min="0" step=".01"></div>
+   <div><label>Date</label><input id="oDate" type="date"></div>
   </div>
-  <button class="primary" onclick="calculate()">Calculate price</button>
-  <div id="calcResult" class="result">€16.67</div>
-  <div id="calcDetails" class="muted">Suggested selling price</div>
+  <div class="actions"><button class="primary" onclick="saveOrder()">Save order</button><button class="secondary" onclick="closeOrderForm()">Cancel</button></div>
  </div>
 </section>
 
-<section id="finance" class="section">
+<section class="section" id="inventory">
+ <div class="card"><h2>Stock control</h2><div id="stockRows"></div></div>
+ <div class="card" style="margin-top:15px"><h2>Inventory guidance</h2><p class="sub">Keep stock quantities updated whenever products are sold or restocked. Recording an order automatically reduces its product stock.</p></div>
+</section>
+
+<section class="section" id="expenses">
+ <div class="card">
+  <div class="row"><h2>Business expenses</h2><button class="primary" onclick="expenseForm()">+ Add expense</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+ </div>
+ <div class="card" id="expenseEditor" style="display:none;margin-top:15px">
+  <h2>New expense</h2>
+  <label>Description</label><input id="eName" placeholder="e.g. Packaging">
+  <div class="formgrid"><div><label>Category</label><select id="eCategory"><option>Materials</option><option>Packaging</option><option>Shipping</option><option>Marketing</option><option>Software</option><option>Other</option></select></div><div><label>Amount</label><input id="eAmount" type="number" min="0" step=".01"></div></div>
+  <label>Date</label><input id="eDate" type="date">
+  <div class="actions"><button class="primary" onclick="saveExpense()">Save expense</button><button class="secondary" onclick="closeExpenseForm()">Cancel</button></div>
+ </div>
+</section>
+
+<section class="section" id="pricing">
+ <div class="card">
+  <h2>Product pricing calculator</h2>
+  <p class="sub">Calculate a selling price from your costs and target margin.</p>
+  <div class="formgrid">
+   <div><label>Materials cost</label><input id="cMaterials" type="number" min="0" step=".01" value="5"></div>
+   <div><label>Labour cost</label><input id="cLabour" type="number" min="0" step=".01" value="3"></div>
+   <div><label>Packaging cost</label><input id="cPackaging" type="number" min="0" step=".01" value="1"></div>
+   <div><label>Other costs</label><input id="cOther" type="number" min="0" step=".01" value="0"></div>
+   <div><label>Platform/payment fee (%)</label><input id="cFee" type="number" min="0" max="99" step=".1" value="5"></div>
+   <div><label>Target profit margin (%)</label><input id="cMargin" type="number" min="0" max="95" step="1" value="30"></div>
+  </div>
+  <button class="primary" onclick="calculatePrice()">Calculate price</button>
+  <div id="priceResult"></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>Profit margin checker</h2>
+  <div class="formgrid"><div><label>Selling price</label><input id="mPrice" type="number" min="0" step=".01"></div><div><label>Total unit cost</label><input id="mCost" type="number" min="0" step=".01"></div></div>
+  <button class="secondary" onclick="checkMargin()">Check margin</button><div id="marginResult"></div>
+ </div>
+</section>
+
+<section class="section" id="analytics">
  <div class="grid">
-  <div class="card"><div class="statlabel">Total costs</div><div class="stat" id="fCost">€0.00</div></div>
-  <div class="card"><div class="statlabel">Potential sales</div><div class="stat" id="fSales">€0.00</div></div>
-  <div class="card"><div class="statlabel">Potential profit</div><div class="stat" id="fProfit">€0.00</div></div>
-  <div class="card"><div class="statlabel">Products</div><div class="stat" id="fCount">0</div></div>
+  <div class="card"><div class="metric-label">Total recorded revenue</div><div class="metric" id="aRevenue">€0</div></div>
+  <div class="card"><div class="metric-label">Order profit estimate</div><div class="metric good" id="aProfit">€0</div></div>
+  <div class="card"><div class="metric-label">Expenses entered</div><div class="metric" id="aExpenses">€0</div></div>
+  <div class="card"><div class="metric-label">Net estimate</div><div class="metric" id="aNet">€0</div></div>
  </div>
- <div class="card">
-  <h2>Product profitability</h2>
-  <div id="financeList" class="empty">Add products to see your estimates.</div>
-  <p class="muted">These are estimates based on saved product costs and prices, not actual sales or accounting records.</p>
+ <div class="two">
+  <div class="card"><h2>Revenue by month</h2><div id="monthChart"></div></div>
+  <div class="card"><h2>Business indicators</h2><div id="indicators"></div></div>
  </div>
+ <p class="notice">Estimates use only the orders and expenses entered in this browser. They exclude taxes and costs you have not recorded.</p>
 </section>
 
-<section id="tools" class="section">
- <div class="card">
-  <h2>Business name generator</h2>
-  <div class="field"><label>Describe your business</label><input id="businessType" placeholder="e.g. handmade skincare"></div>
-  <button class="primary" onclick="generateNames()">Generate ideas</button>
-  <div id="nameOutput" class="output" style="margin-top:18px"></div>
+<section class="section" id="tools">
+ <div class="toolgrid">
+  <div class="card"><h2>✳ Business name generator</h2><label>Business type</label><input id="nameType" placeholder="e.g. handmade jewellery"><button class="secondary" onclick="generateNames()">Generate ideas</button><div id="nameResults"></div></div>
+  <div class="card"><h2>✳ Product description writer</h2><label>Product name</label><input id="descName" placeholder="e.g. Handmade candle"><label>Product details</label><textarea id="descDetails" rows="3" placeholder="Materials, features, uses..."></textarea><button class="secondary" onclick="generateDescription()">Create description</button><div id="descResult"></div></div>
+  <div class="card"><h2>◎ Break-even calculator</h2><label>Fixed monthly costs</label><input id="bFixed" type="number" min="0" placeholder="500"><label>Price per product</label><input id="bPrice" type="number" min="0" placeholder="20"><label>Variable cost per product</label><input id="bVariable" type="number" min="0" placeholder="8"><button class="secondary" onclick="breakEven()">Calculate break-even</button><div id="breakResult"></div></div>
+  <div class="card"><h2>↗ Sales scenario planner</h2><label>Expected orders per month</label><input id="sOrders" type="number" min="0" placeholder="50"><label>Average selling price</label><input id="sPrice" type="number" min="0" placeholder="20"><label>Average cost per order</label><input id="sCost" type="number" min="0" placeholder="8"><button class="secondary" onclick="salesScenario()">Estimate scenario</button><div id="salesResult"></div></div>
+  <div class="card"><h2>◎ Competitor comparison</h2><p class="sub">Enter prices you have independently researched. No live competitor data is fetched.</p><label>Your price</label><input id="compOwn" type="number" min="0" step=".01"><label>Competitor A price</label><input id="compA" type="number" min="0" step=".01"><label>Competitor B price</label><input id="compB" type="number" min="0" step=".01"><button class="secondary" onclick="comparePrices()">Compare prices</button><div id="compResult"></div></div>
+  <div class="card"><h2>✳ Business idea prompts</h2><p class="sub">Get practical prompts to explore your next product or service.</p><button class="secondary" onclick="ideaPrompt()">Generate idea prompt</button><div id="ideaResult"></div></div>
  </div>
- <div class="card">
-  <h2>Product description helper</h2>
-  <div class="field"><label>Product name</label><input id="descName" placeholder="e.g. Handmade candle"></div>
-  <div class="field"><label>Product features</label><textarea id="descFeatures" rows="3" placeholder="Describe materials, uses and special features"></textarea></div>
-  <button class="primary" onclick="generateDescription()">Create description</button>
-  <div id="descOutput" class="output" style="margin-top:18px"></div>
- </div>
+ <p class="notice">These tools use built-in calculations and templates. They are not connected to a live AI model or external market data.</p>
 </section>
 
-<section id="settings" class="section">
+<section class="section" id="settings">
  <div class="card">
-  <h2>Settings</h2>
-  <div class="field"><label>Currency</label>
-   <select id="currency" onchange="refresh()">
-    <option value="EUR">Euro (€)</option><option value="USD">US Dollar ($)</option><option value="GBP">British Pound (£)</option><option value="BRL">Brazilian Real (R$)</option>
-   </select>
-  </div>
-  <p class="muted">Your information is stored locally in this browser. Clearing browser data may erase it. There is no online account or cloud backup yet.</p>
-  <button class="secondary" onclick="exportData()">Export product data</button>
-  <button class="secondary" onclick="clearData()">Delete all product data</button>
+  <h2>Workspace settings</h2>
+  <label>Business name</label><input id="businessName" placeholder="My Business">
+  <label>Currency</label><select id="currency"><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound</option><option value="USD">USD — US Dollar</option><option value="BRL">BRL — Brazilian Real</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option></select>
+  <label>Language</label><select id="language"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
+  <button class="primary" onclick="saveSettings()">Save settings</button>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>Data management</h2><p class="sub">Back up your workspace or move it to another browser.</p>
+  <div class="actions"><button class="secondary" onclick="exportJSON()">Download backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><button class="secondary" onclick="exportCSV()">Export orders CSV</button><input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importJSON(event)"></div>
+  <p class="notice">Your data is stored locally in this browser using localStorage. It is not synced to an account or cloud. Clearing browser data may erase it. Do not store passwords, bank details or sensitive personal information here.</p>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>About MAKER</h2><p class="sub">MAKER is a business management workspace prototype. It does not process payments, create real customer accounts, submit tax returns or connect to banks.</p>
+  <button class="danger" onclick="resetData()">Delete all workspace data</button>
  </div>
 </section>
-<footer>MAKER · SMART TOOLS FOR INDEPENDENT BUSINESSES</footer>
 </main>
 </div>
 
 <script>
-let products=[];
-try{products=JSON.parse(localStorage.getItem('makerProducts')||'[]')}catch(e){products=[]}
-let currency='EUR';
-const symbols={EUR:'€',USD:'$',GBP:'£',BRL:'R$'};
-function money(n){return (symbols[currency]||'€')+Number(n||0).toFixed(2)}
-function save(){localStorage.setItem('makerProducts',JSON.stringify(products))}
+const KEY='maker_studio_v3';
+const defaults={products:[],orders:[],expenses:[],settings:{name:'My Business',currency:'EUR',language:'en'}};
+let db=load();
+let editingProduct=null;
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function money(n){return new Intl.NumberFormat(undefined,{style:'currency',currency:db.settings.currency||'EUR'}).format(Number(n)||0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
 function showPage(id){
- document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
- const titles={dashboard:'Dashboard',products:'Products',calculator:'Price calculator',finance:'Finance',tools:'Smart tools',settings:'Settings'};
- document.getElementById('pageTitle').textContent=titles[id];
+ const titles={dashboard:['Dashboard','Your business at a glance.'],products:['Products','Manage your product catalogue.'],orders:['Orders','Track recorded sales and orders.'],inventory:['Inventory','Monitor product stock.'],expenses:['Expenses','Track your business spending.'],pricing:['Pricing Studio','Build prices from your costs.'],analytics:['Analytics','Understand your recorded business activity.'],tools:['Smart Tools','Practical tools for business planning.'],settings:['Settings','Manage your workspace and data.']};
+ document.getElementById('pageTitle').textContent=titles[id][0];
+ document.getElementById('pageSub').textContent=titles[id][1];
+ render()
 }
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function addProduct(){
- const name=document.getElementById('pname').value.trim();
- const category=document.getElementById('pcategory').value.trim();
- const cost=Number(document.getElementById('pcost').value);
- const price=Number(document.getElementById('pprice').value);
- if(!name||document.getElementById('pcost').value===''||document.getElementById('pprice').value===''||cost<0||price<0||!Number.isFinite(cost)||!Number.isFinite(price)){alert('Enter a name and valid costs and prices.');return}
- products.push({id:Date.now(),name,category,cost,price});
- save();refresh();
- ['pname','pcategory','pcost','pprice'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function quickAdd(){const p=prompt('What would you like to add?\n1 = Product\n2 = Order\n3 = Expense');if(p==='1'){showPage('products');productForm()}else if(p==='2'){showPage('orders');orderForm()}else if(p==='3'){showPage('expenses');expenseForm()}}
+function productForm(id=null){
+ editingProduct=id;
+ const p=db.products.find(x=>x.id===id)||{};
+ document.getElementById('productEditor').style.display='block';
+ document.getElementById('productFormTitle').textContent=id?'Edit product':'New product';
+ pName.value=p.name||'';pCategory.value=p.category||'';pSku.value=p.sku||'';
+ pCost.value=p.cost??'';pPrice.value=p.price??'';pStock.value=p.stock??0;pDescription.value=p.description||'';
+ document.getElementById('productEditor').scrollIntoView({behavior:'smooth'})
 }
-function removeProduct(id){
- products=products.filter(p=>p.id!==id);save();refresh();
+function closeProductForm(){document.getElementById('productEditor').style.display='none';editingProduct=null}
+function saveProduct(){
+ const name=pName.value.trim();if(!name)return alert('Enter a product name.');
+ const p={id:editingProduct||crypto.randomUUID(),name,category:pCategory.value,sku:pSku.value,cost:+pCost.value||0,price:+pPrice.value||0,stock:Math.max(0,+pStock.value||0),description:pDescription.value};
+ if(editingProduct)db.products=db.products.map(x=>x.id===editingProduct?p:x);else db.products.push(p);
+ closeProductForm();save()
 }
-function calculate(){
- const c=Number(document.getElementById('cost').value);
- const m=Number(document.getElementById('desired').value);
- if(c<0||!Number.isFinite(c)||m<0||m>=100||!Number.isFinite(m)){alert('Enter a valid cost and a margin from 0 to 99.');return}
- const price=c/(1-m/100);
- document.getElementById('calcResult').textContent=money(price);
- document.getElementById('calcDetails').textContent='Estimated profit: '+money(price-c)+' · Margin: '+m+'%';
+function deleteProduct(id){if(confirm('Delete this product? Existing orders will remain.')){db.products=db.products.filter(x=>x.id!==id);save()}}
+function orderForm(){
+ if(!db.products.length)return alert('Add a product first.');
+ oProduct.innerHTML=db.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ oDate.value=today();oQty.value=1;oPrice.value=db.products[0].price;
+ oProduct.onchange=()=>{const p=db.products.find(x=>x.id===oProduct.value);oPrice.value=p?.price||0};
+ document.getElementById('orderEditor').style.display='block';
+ document.getElementById('orderEditor').scrollIntoView({behavior:'smooth'})
 }
-function refresh(){
- currency=document.getElementById('currency')?.value||'EUR';
- const count=products.length;
- const costs=products.reduce((a,p)=>a+p.cost,0);
- const sales=products.reduce((a,p)=>a+p.price,0);
- const profits=sales-costs;
- const margins=products.filter(p=>p.price>0).map(p=>(p.price-p.cost)/p.price*100);
- const avg=margins.length?margins.reduce((a,b)=>a+b,0)/margins.length:0;
- document.getElementById('totalProducts').textContent=count;
- document.getElementById('revenue').textContent=money(sales);
- document.getElementById('profit').textContent=money(profits);
- document.getElementById('margin').textContent=avg.toFixed(1)+'%';
- document.getElementById('fCost').textContent=money(costs);
- document.getElementById('fSales').textContent=money(sales);
- document.getElementById('fProfit').textContent=money(profits);
- document.getElementById('fCount').textContent=count;
- const rows=products.map(p=>`<tr><td>${escapeHTML(p.name)}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${money(p.price-p.cost)}</td><td><button class="secondary" onclick="removeProduct(${p.id})">Delete</button></td></tr>`).join('');
- const table=rows?`<table><tr><th>Product</th><th>Cost</th><th>Price</th><th>Profit</th><th></th></tr>${rows}</table>`:'<div class="empty">No products yet.</div>';
- document.getElementById('productList').innerHTML=table;
- document.getElementById('recentProducts').innerHTML=rows?`<table><tr><th>Product</th><th>Price</th><th>Profit</th></tr>${products.slice(-5).reverse().map(p=>`<tr><td>${escapeHTML(p.name)}</td><td>${money(p.price)}</td><td>${money(p.price-p.cost)}</td></tr>`).join('')}</table>`:'No products yet. Add your first product to get started.';
- document.getElementById('financeList').innerHTML=products.length?products.map(p=>`<div><b>${escapeHTML(p.name)}</b><div class="bar"><div style="width:${Math.max(0,Math.min(100,p.price>0?(p.price-p.cost)/p.price*100:0))}%"></div></div><small>Estimated profit: ${money(p.price-p.cost)}</small></div>`).join(''):'Add products to see your estimates.';
+function closeOrderForm(){document.getElementById('orderEditor').style.display='none'}
+function saveOrder(){
+ const p=db.products.find(x=>x.id===oProduct.value),q=Math.floor(+oQty.value),price=+oPrice.value;
+ if(!p||q<1||price<0)return alert('Check the order details.');
+ if(q>p.stock&&!confirm('This order is larger than recorded stock. Continue anyway?'))return;
+ db.orders.push({id:crypto.randomUUID(),productId:p.id,name:p.name,qty:q,price,cost:p.cost,date:oDate.value||today()});
+ p.stock=Math.max(0,p.stock-q);closeOrderForm();save()
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function deleteOrder(id){if(confirm('Delete this order record? Stock will not be automatically restored.')){db.orders=db.orders.filter(x=>x.id!==id);save()}}
+function expenseForm(){eDate.value=today();document.getElementById('expenseEditor').style.display='block'}
+function closeExpenseForm(){document.getElementById('expenseEditor').style.display='none'}
+function saveExpense(){
+ if(!eName.value.trim()||+eAmount.value<0)return alert('Enter a description and valid amount.');
+ db.expenses.push({id:crypto.randomUUID(),name:eName.value.trim(),category:eCategory.value,amount:+eAmount.value,date:eDate.value||today()});
+ closeExpenseForm();save()
+}
+function deleteExpense(id){if(confirm('Delete this expense?')){db.expenses=db.expenses.filter(x=>x.id!==id);save()}}
+function totalRevenue(){return db.orders.reduce((s,o)=>s+o.qty*o.price,0)}
+function totalCost(){return db.orders.reduce((s,o)=>s+o.qty*o.cost,0)}
+function totalExpenses(){return db.expenses.reduce((s,e)=>s+e.amount,0)}
+function render(){
+ const rev=totalRevenue(),profit=rev-totalCost(),expenses=totalExpenses();
+ dRevenue.textContent=money(rev);dProfit.textContent=money(profit);dProducts.textContent=db.products.length;dOrders.textContent=db.orders.length;
+ aRevenue.textContent=money(rev);aProfit.textContent=money(profit);aExpenses.textContent=money(expenses);aNet.textContent=money(profit-expenses);
+ productRows.innerHTML=db.products.length?db.products.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.sku)}</span></td><td>${esc(p.category)}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><div class="actions"><button class="smallbtn" onclick="productForm('${p.id}')">Edit</button><button class="danger" onclick="deleteProduct('${p.id}')">×</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No products yet. Add your first product.</td></tr>';
+ orderRows.innerHTML=db.orders.length?[...db.orders].reverse().map(o=>`<tr><td>${esc(o.date)}</td><td>${esc(o.name)}</td><td>${o.qty}</td><td>${money(o.qty*o.price)}</td><td>${money(o.qty*(o.price-o.cost))}</td><td><button class="danger" onclick="deleteOrder('${o.id}')">×</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No orders recorded yet.</td></tr>';
+ expenseRows.innerHTML=db.expenses.length?[...db.expenses].reverse().map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.category)}</td><td>${esc(e.date)}</td><td>${money(e.amount)}</td><td><button class="danger" onclick="deleteExpense('${e.id}')">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No expenses recorded.</td></tr>';
+ stockRows.innerHTML=db.products.length?db.products.map(p=>`<div class="item"><div class="row"><b>${esc(p.name)}</b><span class="${p.stock<=5?'bad':'good'}">${p.stock} units</span></div><div class="bar"><span style="width:${Math.min(100,p.stock/Math.max(10,p.stock)*100)}%"></span></div><div class="sub">${p.stock===0?'Out of recorded stock':p.stock<=5?'Low stock — consider restocking':'Stock level recorded'}</div></div>`).join(''):'<div class="empty">Add products to manage stock.</div>';
+ recentOrders.innerHTML=db.orders.length?[...db.orders].reverse().slice(0,5).map(o=>`<div class="item row"><div><b>${esc(o.name)}</b><div class="sub">${esc(o.date)} · ${o.qty} units</div></div><b>${money(o.qty*o.price)}</b></div>`).join(''):'<div class="empty">Your recent orders will appear here.</div>';
+ overview.innerHTML=`<div class="item row"><span class="muted">Catalogue items</span><b>${db.products.length}</b></div><div class="item row"><span class="muted">Recorded expenses</span><b>${money(expenses)}</b></div><div class="item row"><span class="muted">Units in stock</span><b>${db.products.reduce((s,p)=>s+p.stock,0)}</b></div><div class="item row"><span class="muted">Low-stock products</span><b>${db.products.filter(p=>p.stock<=5).length}</b></div>`;
+ const months={};db.orders.forEach(o=>{const m=(o.date||'').slice(0,7)||'Unknown';months[m]=(months[m]||0)+o.qty*o.price});
+ const entries=Object.entries(months).sort().slice(-6),max=Math.max(1,...entries.map(x=>x[1]));
+ monthChart.innerHTML=entries.length?entries.map(([m,v])=>`<div class="item"><div class="row"><span>${esc(m)}</span><b>${money(v)}</b></div><div class="bar"><span style="width:${v/max*100}%"></span></div></div>`).join(''):'<div class="empty">Record orders to see revenue.</div>';
+ indicators.innerHTML=`<div class="item row"><span class="muted">Average order value</span><b>${money(db.orders.length?rev/db.orders.length:0)}</b></div><div class="item row"><span class="muted">Units sold</span><b>${db.orders.reduce((s,o)=>s+o.qty,0)}</b></div><div class="item row"><span class="muted">Average order profit</span><b>${money(db.orders.length?profit/db.orders.length:0)}</b></div><div class="item row"><span class="muted">Net estimate after expenses</span><b>${money(profit-expenses)}</b></div>`;
+ if(document.getElementById('businessName'))businessName.value=db.settings.name;
+ if(document.getElementById('currency'))currency.value=db.settings.currency;
+ if(document.getElementById('language'))language.value=db.settings.language;
+}
+function calculatePrice(){
+ const cost=['cMaterials','cLabour','cPackaging','cOther'].reduce((s,id)=>s+(+document.getElementById(id).value||0),0);
+ const fee=+cFee.value||0,margin=+cMargin.value||0;
+ if(fee<0||fee>=100||margin<0||margin>=100-fee)return alert('Choose a valid fee and margin below 100% combined.');
+ const price=cost/(1-(fee+margin)/100),feeValue=price*fee/100,profit=price-cost-feeValue;
+ priceResult.innerHTML=`<div class="result"><div class="sub">Suggested price for your target margin</div><strong>${money(price)}</strong><div class="item">Total costs: ${money(cost)}</div><div class="item">Estimated fee: ${money(feeValue)}</div><div class="item">Estimated profit: ${money(profit)}</div><div class="item">Target margin: ${margin}%</div></div>`
+}
+function checkMargin(){
+ const p=+mPrice.value,c=+mCost.value;
+ if(p<=0||c<0)return alert('Enter a positive price and valid cost.');
+ marginResult.innerHTML=`<div class="result"><strong>${money(p-c)}</strong><div>Profit per unit before other expenses</div><div class="item">Margin: ${((p-c)/p*100).toFixed(1)}%</div></div>`
+}
 function generateNames(){
- const type=document.getElementById('businessType').value.trim();
- if(!type){alert('Describe your business first.');return}
- const words=type.split(/\s+/).filter(Boolean).slice(0,3);
- const base=words.map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('');
- document.getElementById('nameOutput').textContent=[base+' Studio','Nova '+base,'The '+base+' Co.','Simply '+base,'Modern '+base].join('\n');
+ const type=nameType.value.trim();if(!type)return alert('Enter a business type.');
+ const a=['North','Bright','Ever','Urban','Pure','Nova','Little','Bold','True','Golden'],b=['Studio','Craft','Collective','Works','Market','House','& Co','Lab','Supply','Nest'];
+ nameResults.innerHTML='<div class="item">'+Array.from({length:6},(_,i)=>`<p><b>${a[(i*3+type.length)%a.length]} ${type.split(' ')[0]} ${b[(i*7+type.length)%b.length]}</b></p>`).join('')+'</div><p class="notice">Check name availability, trademarks and domain availability before using a name.</p>'
 }
 function generateDescription(){
- const name=document.getElementById('descName').value.trim();
- const features=document.getElementById('descFeatures').value.trim();
- if(!name){alert('Enter a product name first.');return}
- document.getElementById('descOutput').textContent=name+'\n\nDiscover '+name+', designed with your needs in mind. '+(features||'Made to bring value and convenience to your everyday life.')+'\n\nA thoughtful choice for anyone looking for quality and practicality.';
+ const n=descName.value.trim(),d=descDetails.value.trim();if(!n||!d)return alert('Enter a product name and some details.');
+ descResult.innerHTML=`<div class="result"><b>${esc(n)}</b><p>${esc(n)} is designed with care and attention to detail. ${esc(d)} A thoughtful choice for anyone looking for quality and a practical, distinctive product.</p><button class="smallbtn" onclick="copyText(descResult.querySelector('p').innerText)">Copy text</button></div>`
 }
-function exportData(){
- const blob=new Blob([JSON.stringify(products,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='maker-products.json';a.click();URL.revokeObjectURL(url);
+function breakEven(){
+ const f=+bFixed.value,p=+bPrice.value,v=+bVariable.value;
+ if(p<=v||f<0)return alert('Selling price must be greater than variable cost.');
+ const units=Math.ceil(f/(p-v));
+ breakResult.innerHTML=`<div class="result"><strong>${units} units</strong><div>Estimated units needed to cover fixed costs.</div><div>Break-even revenue: ${money(units*p)}</div></div>`
 }
-function clearData(){
- if(confirm('Delete all saved products? This cannot be undone.')){
- products=[];save();refresh();
- }
+function salesScenario(){
+ const q=+sOrders.value,p=+sPrice.value,c=+sCost.value;
+ if(q<0||p<0||c<0||!sOrders.value||!sPrice.value||!sCost.value)return alert('Fill in all scenario values.');
+ salesResult.innerHTML=`<div class="result"><div class="sub">Scenario revenue</div><strong>${money(q*p)}</strong><div class="item">Estimated product costs: ${money(q*c)}</div><div class="item">Estimated gross profit: ${money(q*(p-c))}</div></div>`
 }
-const translations={
- en:{subtitle:'Your business at a glance.'},
- pt:{subtitle:'O teu negócio num relance.'},
- es:{subtitle:'Tu negocio de un vistazo.'}
-};
-document.getElementById('language').addEventListener('change',e=>{
- const t=translations[e.target.value];
- document.getElementById('subtitle').textContent=t.subtitle;
-});
-refresh();calculate();
+function comparePrices(){
+ const a=+compOwn.value,b=+compA.value,c=+compB.value;
+ if(!compOwn.value||!compA.value||!compB.value||a<0||b<0||c<0)return alert('Enter all three prices.');
+ const avg=(b+c)/2;
+ compResult.innerHTML=`<div class="result"><strong>${money(avg)}</strong><div>Average of the two competitor prices.</div><div class="item">Your price is ${a>avg?'above':a<avg?'below':'equal to'} that average.</div></div>`
+}
+function ideaPrompt(){
+ const ideas=['Explore a personalised gift product for birthdays and celebrations.','Design a reusable everyday item for a specific customer group.','Create a starter bundle combining three complementary products.','Investigate a simple service that saves time for local small businesses.','Test a seasonal product with a small sample before expanding.'];
+ ideaResult.innerHTML=`<div class="result">${ideas[Math.floor(Math.random()*ideas.length)]}</div>`
+}
+function saveSettings(){
+ db.settings={name:businessName.value.trim()||'My Business',currency:currency.value,language:language.value};save();alert('Settings saved.')
+}
+function download(name,content,type){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));
+ a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)
+}
+function exportJSON(){download('maker-backup.json',JSON.stringify(db,null,2),'application/json')}
+function exportCSV(){
+ const rows=[['Date','Product','Quantity','Unit price','Unit cost','Revenue','Estimated profit'],...db.orders.map(o=>[o.date,o.name,o.qty,o.price,o.cost,o.qty*o.price,o.qty*(o.price-o.cost)])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ download('maker-orders.csv',csv,'text/csv')
+}
+function importJSON(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.products)||!Array.isArray(x.orders)||!Array.isArray(x.expenses))throw Error();if(!confirm('Replace your current workspace with this backup?'))return;db={...defaults,...x};save();alert('Backup imported.')}catch(e){alert('Invalid MAKER backup file.')}};reader.readAsText(file);event.target.value=''
+}
+function resetData(){if(confirm('Permanently delete all MAKER data stored in this browser? Export a backup first if needed.')){localStorage.removeItem(KEY);db=structuredClone(defaults);save();showPage('dashboard')}}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Copied.')).catch(()=>alert(t));else alert(t)}
+render();
 </script>
 </body>
 </html>
-
