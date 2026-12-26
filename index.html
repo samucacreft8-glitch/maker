@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>MAKER — Smart Pricing Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:25px 20px;border-bottom:1px solid #292a30;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:850;letter-spacing:3px}
+.tag{color:#999;font-size:11px;letter-spacing:1px;margin-top:5px}
+select,input{font:inherit}
+select{background:#202127;color:white;border:1px solid #393a43;border-radius:9px;padding:9px}
+main{max-width:760px;margin:45px auto;padding:0 18px}
+.eyebrow{color:#b4a0ff;font-size:11px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.08;margin:13px 0}
+.subtitle{color:#a5a5ad;line-height:1.6;margin-bottom:30px}
+.panel{background:#191a20;border:1px solid #303139;border-radius:17px;padding:22px;margin-bottom:18px}
+h2{font-size:17px;margin:0 0 20px}
+.field{margin-bottom:17px}
+label{display:block;color:#c5c5cc;font-size:13px;margin-bottom:8px}
+input{width:100%;padding:13px;background:#101116;border:1px solid #383941;border-radius:9px;color:white;outline:none}
+input:focus,select:focus{border-color:#ad96ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{border:0;cursor:pointer}
+.reset{background:transparent;color:#aaa;font-size:12px}
+.results{background:#211d32;border:1px solid #594d7b;border-radius:17px;padding:23px;margin-top:18px}
+.result-label{font-size:12px;color:#c3b9df}
+.price{font-size:clamp(37px,9vw,54px);font-weight:800;margin:8px 0 20px;letter-spacing:-2px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#ffffff0b;border-radius:11px;padding:14px}
+.stat small{display:block;color:#b5adc9;margin-bottom:8px}
+.stat strong{font-size:19px}
+.note{color:#999;font-size:12px;line-height:1.6;margin-top:15px}
+footer{text-align:center;color:#777;padding:35px 15px;font-size:12px}
+@media(max-width:440px){main{margin:30px auto}.panel{padding:17px}.grid{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">MAKER<span style="color:#b4a0ff">.</span></div>
+  <div class="tag">SMART TOOLS FOR CREATORS</div>
+ </div>
+ <div style="display:flex;gap:7px">
+  <select id="lang" onchange="translatePage()">
+   <option value="en">EN</option>
+   <option value="pt">PT</option>
+  </select>
+  <select id="currency" onchange="calculate()">
+   <option value="EUR">€ EUR</option>
+   <option value="USD">$ USD</option>
+   <option value="GBP">£ GBP</option>
+  </select>
+ </div>
+</header>
+
+<main>
+ <div class="eyebrow" id="eyebrow">FREE BUSINESS TOOL</div>
+ <h1 id="heading">Price your products<br>with confidence.</h1>
+ <p class="subtitle" id="subtitle">Calculate your costs, understand your profit and find a selling price for your products.</p>
+
+ <section class="panel">
+  <h2 id="costHeading">01 — Your product costs</h2>
+  <div class="grid">
+   <div class="field">
+    <label id="materialLabel">Materials</label>
+    <input id="materials" type="number" min="0" step="0.01" value="10" oninput="calculate()">
+   </div>
+   <div class="field">
+    <label id="packLabel">Packaging</label>
+    <input id="packaging" type="number" min="0" step="0.01" value="2" oninput="calculate()">
+   </div>
+   <div class="field">
+    <label id="hoursLabel">Labour hours</label>
+    <input id="hours" type="number" min="0" step="0.1" value="1" oninput="calculate()">
+   </div>
+   <div class="field">
+    <label id="rateLabel">Hourly rate</label>
+    <input id="rate" type="number" min="0" step="0.01" value="12" oninput="calculate()">
+   </div>
+   <div class="field">
+    <label id="otherLabel">Other costs</label>
+    <input id="other" type="number" min="0" step="0.01" value="1" oninput="calculate()">
+   </div>
+   <div class="field">
+    <label id="feeLabel">Selling fees (%)</label>
+    <input id="fees" type="number" min="0" max="99" step="0.1" value="0" oninput="calculate()">
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2 id="priceHeading">02 — Your pricing strategy</h2>
+  <div class="field">
+   <label id="marginLabel">Target profit margin (%)</label>
+   <input id="margin" type="number" min="0" max="99" step="1" value="30" oninput="calculate()">
+  </div>
+  <p class="note" id="marginNote">Your profit margin is the percentage of the selling price you want to keep after costs and selling fees.</p>
+ </section>
+
+ <div class="results">
+  <div class="result-label" id="recommendedLabel">YOUR RECOMMENDED SELLING PRICE</div>
+  <div class="price" id="price">€35.71</div>
+  <div class="stats">
+   <div class="stat">
+    <small id="totalLabel">Total product cost</small>
+    <strong id="total">€25.00</strong>
+   </div>
+   <div class="stat">
+    <small id="profitLabel">Estimated profit</small>
+    <strong id="profit">€10.71</strong>
+   </div>
+   <div class="stat">
+    <small id="feeResultLabel">Selling fees</small>
+    <strong id="feeResult">€0.00</strong>
+   </div>
+   <div class="stat">
+    <small id="breakLabel">Break-even price</small>
+    <strong id="breakEven">€25.00</strong>
+   </div>
+  </div>
+  <p class="note" id="resultNote">Estimates only. Taxes, shipping and other expenses not entered above are not included.</p>
+ </div>
+
+ <div style="display:flex;justify-content:flex-end;margin-top:15px">
+  <button class="reset" onclick="resetForm()" id="reset">↺ Reset calculator</button>
+ </div>
+</main>
+
+<footer>MAKER © 2026 — SMART TOOLS FOR CREATORS</footer>
+
+<script>
+const translations={
+en:{
+eyebrow:"FREE BUSINESS TOOL",
+heading:"Price your products<br>with confidence.",
+subtitle:"Calculate your costs, understand your profit and find a selling price for your products.",
+costHeading:"01 — Your product costs",
+materialLabel:"Materials",packLabel:"Packaging",
+hoursLabel:"Labour hours",rateLabel:"Hourly rate",
+otherLabel:"Other costs",feeLabel:"Selling fees (%)",
+priceHeading:"02 — Your pricing strategy",
+marginLabel:"Target profit margin (%)",
+marginNote:"Your profit margin is the percentage of the selling price you want to keep after costs and selling fees.",
+recommendedLabel:"YOUR RECOMMENDED SELLING PRICE",
+totalLabel:"Total product cost",profitLabel:"Estimated profit",
+feeResultLabel:"Selling fees",breakLabel:"Break-even price",
+resultNote:"Estimates only. Taxes, shipping and other expenses not entered above are not included.",
+reset:"↺ Reset calculator"
+},
+pt:{
+eyebrow:"FERRAMENTA GRATUITA",
+heading:"Define o preço dos teus produtos<br>com confiança.",
+subtitle:"Calcula os teus custos, entende o teu lucro e encontra um preço de venda para os teus produtos.",
+costHeading:"01 — Custos do produto",
+materialLabel:"Materiais",packLabel:"Embalagem",
+hoursLabel:"Horas de trabalho",rateLabel:"Valor por hora",
+otherLabel:"Outros custos",feeLabel:"Taxas de venda (%)",
+priceHeading:"02 — Estratégia de preços",
+marginLabel:"Margem de lucro desejada (%)",
+marginNote:"A margem de lucro é a percentagem do preço de venda que pretendes manter depois dos custos e taxas.",
+recommendedLabel:"PREÇO DE VENDA RECOMENDADO",
+totalLabel:"Custo total do produto",profitLabel:"Lucro estimado",
+feeResultLabel:"Taxas de venda",breakLabel:"Preço de equilíbrio",
+resultNote:"Apenas estimativas. Impostos, envios e outros custos não introduzidos acima não estão incluídos.",
+reset:"↺ Reiniciar calculadora"
+}
+};
+
+function money(value){
+const currency=document.getElementById("currency").value;
+return new Intl.NumberFormat(
+document.getElementById("lang").value==="pt"?"pt-PT":"en-IE",
+{style:"currency",currency:currency}
+).format(value);
+}
+
+function getNumber(id){
+const value=Number(document.getElementById(id).value);
+return Number.isFinite(value)&&value>=0?value:0;
+}
+
+function calculate(){
+const materials=getNumber("materials");
+const packaging=getNumber("packaging");
+const hours=getNumber("hours");
+const rate=getNumber("rate");
+const other=getNumber("other");
+const fees=getNumber("fees")/100;
+const margin=getNumber("margin")/100;
+
+const total=materials+packaging+(hours*rate)+other;
+const denominator=1-margin-fees;
+
+let price=0;
+let profit=0;
+let feeAmount=0;
+
+if(denominator>0 && fees<1){
+price=total/denominator;
+feeAmount=price*fees;
+profit=price-total-feeAmount;
+}
+
+document.getElementById("price").textContent=money(price);
+document.getElementById("total").textContent=money(total);
+document.getElementById("profit").textContent=money(profit);
+document.getElementById("feeResult").textContent=money(feeAmount);
+document.getElementById("breakEven").textContent=
+fees<1?money(total/(1-fees)):"—";
+
+const valid=denominator>0&&fees<1;
+document.getElementById("price").style.opacity=valid?"1":".45";
+document.getElementById("profit").style.opacity=valid?"1":".45";
+document.getElementById("price").title=valid?"":"Reduce your margin or fees to calculate a price.";
+}
+
+function translatePage(){
+const language=document.getElementById("lang").value;
+document.documentElement.lang=language;
+Object.entries(translations[language]).forEach(([id,value])=>{
+document.getElementById(id).innerHTML=value;
+});
+calculate();
+}
+
+function resetForm(){
+document.getElementById("materials").value=0;
+document.getElementById("packaging").value=0;
+document.getElementById("hours").value=0;
+document.getElementById("rate").value=0;
+document.getElementById("other").value=0;
+document.getElementById("fees").value=0;
+document.getElementById("margin").value=30;
+calculate();
+}
+
+calculate();
+</script>
+</body>
+</html>
